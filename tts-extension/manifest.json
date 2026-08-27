@@ -2,12 +2,17 @@
   "manifest_version": 3,
   "name": "Read Aloud on Highlight",
   "version": "1.0.0",
-  "description": "Highlight any text on any page and it's read aloud instantly. Pick your voice, speed, and pitch in the popup.",
+  "description": "Highlight any text on any page and it's read aloud instantly, in a system voice or your own cloned voice.",
   "permissions": ["storage"],
+  "host_permissions": ["https://api.elevenlabs.io/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Read Aloud on Highlight"
   },
+  "options_page": "options.html",
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
