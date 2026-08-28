@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Clone your voice — Read Aloud on Highlight</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 560px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #222;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-top: 32px;
+      }
+      p.hint {
+        color: #666;
+        font-size: 13px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: #444;
+        margin: 14px 0 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      button {
+        margin-top: 10px;
+        padding: 9px 16px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      button:disabled {
+        background: #93b6f5;
+        cursor: not-allowed;
+      }
+      button.secondary {
+        background: #eee;
+        color: #333;
+      }
+      button.secondary:hover {
+        background: #ddd;
+      }
+      button.danger {
+        background: #dc2626;
+      }
+      button.danger:hover {
+        background: #b91c1c;
+      }
+      .card {
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-top: 14px;
+      }
+      .voice-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .voice-row:last-child {
+        border-bottom: none;
+      }
+      #status {
+        font-size: 13px;
+        margin-top: 10px;
+        min-height: 18px;
+      }
+      #status.error {
+        color: #b91c1c;
+      }
+      #status.success {
+        color: #16a34a;
+      }
+      .rec-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #dc2626;
+        margin-right: 6px;
+      }
+      audio {
+        width: 100%;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Clone your voice</h1>
+    <p class="hint">
+      Powered by ElevenLabs. You'll need your own API key from
+      <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a> — voice cloning may require a
+      paid plan on their end. Your key is stored only on this device, never synced.
+    </p>
+
+    <div class="card">
+      <label for="apiKey">ElevenLabs API key</label>
+      <input type="password" id="apiKey" placeholder="sk_..." />
+      <button id="saveKey">Save key</button>
+      <div id="keyStatus"></div>
+    </div>
+
+    <h2>Record or upload a voice sample</h2>
+    <p class="hint">10–30 seconds of clear speech, no background noise, works best.</p>
+    <div class="card">
+      <label for="voiceLabel">Name this voice</label>
+      <input type="text" id="voiceLabel" placeholder="e.g. My voice" />
+
+      <div style="margin-top: 14px">
+        <button id="recordBtn" class="secondary">● Record sample</button>
+        <button id="stopBtn" class="secondary" disabled>Stop</button>
+        <input type="file" id="fileInput" accept="audio/*" style="margin-top: 10px; display: block" />
+      </div>
+
+      <audio id="preview" controls style="display: none"></audio>
+
+      <button id="cloneBtn" disabled>Clone this voice</button>
+      <div id="status"></div>
+    </div>
+
+    <h2>Your cloned voices</h2>
+    <div class="card" id="voiceList">
+      <p class="hint" id="emptyHint">No voices cloned yet.</p>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

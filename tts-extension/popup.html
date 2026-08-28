@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Read Aloud on Highlight</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        width: 300px;
+        padding: 12px;
+        margin: 0;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 10px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: #444;
+        margin: 10px 0 4px;
+      }
+      select,
+      input[type="range"] {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .value {
+        font-size: 12px;
+        color: #666;
+      }
+      .toggle {
+        display: flex;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .toggle button {
+        flex: 1;
+        margin-top: 0;
+        background: #eee;
+        color: #333;
+      }
+      .toggle button.active {
+        background: #2563eb;
+        color: white;
+      }
+      button {
+        margin-top: 14px;
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .secondary {
+        background: #eee;
+        color: #333;
+      }
+      .secondary:hover {
+        background: #ddd;
+      }
+      .hint {
+        font-size: 11px;
+        color: #888;
+        margin-top: 10px;
+      }
+      .warning {
+        font-size: 11px;
+        color: #b45309;
+        margin-top: 6px;
+      }
+      #status {
+        font-size: 11px;
+        color: #16a34a;
+        height: 14px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Read Aloud on Highlight</h1>
+
+    <label>Voice source</label>
+    <div class="toggle">
+      <button id="typeSystem" type="button">System voices</button>
+      <button id="typeCloned" type="button">My cloned voice</button>
+    </div>
+
+    <div id="systemSection">
+      <label for="voice">Voice</label>
+      <select id="voice">
+        <option value="">Default (system voice)</option>
+      </select>
+    </div>
+
+    <div id="clonedSection" style="display: none">
+      <label for="clonedVoice">Cloned voice</label>
+      <select id="clonedVoice">
+        <option value="">No cloned voice yet</option>
+      </select>
+      <div class="warning" id="noVoiceWarning" style="display: none">
+        You haven't cloned a voice yet. Click below to set one up.
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="rate">Speed</label>
+      <span class="value" id="rateValue">1.0x</span>
+    </div>
+    <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" />
+
+    <div class="row" id="pitchRow">
+      <label for="pitch">Pitch</label>
+      <span class="value" id="pitchValue">1.0</span>
+    </div>
+    <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" />
+
+    <div class="row">
+      <label for="volume">Volume</label>
+      <span class="value" id="volumeValue">100%</span>
+    </div>
+    <input type="range" id="volume" min="0" max="1" step="0.05" value="1" />
+
+    <button id="test">Test voice</button>
+    <button id="manage" class="secondary">Clone / manage voices</button>
+    <div id="status"></div>
+    <div class="hint">Just highlight text on any page to hear it read aloud with these settings.</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
